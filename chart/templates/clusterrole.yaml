@@ -1,0 +1,13 @@
+{{- if .Values.clusterWide }}
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: {{ include "rbac-helm-chart.name" . }}
+  labels:
+    {{- include "rbac-helm-chart.labels" . | nindent 4 }}
+    {{- with .Values.role.labels }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+rules:
+  {{- toYaml .Values.role.rules | nindent 4 }}
+{{- end }}

@@ -1,0 +1,10 @@
+apiVersion: v2
+name: rbac-helm-chart
+description: Helm chart that will be used to deploy RBAC resources for the given service
+type: application
+version: 1.0.0
+sources:
+  - https://github.com/paaavkata/rbac-helm-chart
+maintainers:
+  - name: Pavel Damyanov
+    url: https://github.com/paaavkata

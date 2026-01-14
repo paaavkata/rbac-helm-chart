@@ -1,0 +1,34 @@
+## Top-level values (this chart is often used as a dependency with alias `rbac:`)
+##
+## When used as a subchart with alias `rbac`, the parent chart should set:
+## rbac:
+##   clusterWide: true|false
+##   namespace: ...
+##   serviceAccount:
+##     create: ...
+##   role:
+##     serviceAccountName: ...
+##     rules: ...
+
+# Create ClusterRole/ClusterRoleBinding for scheduling jobs in any namespace
+clusterWide: false
+
+# Namespace for namespaced RBAC resources (Role/RoleBinding/ServiceAccount)
+namespace: fc-dev
+
+serviceAccount:
+  create: true
+
+role:
+  # If serviceAccount.create=false, RoleBinding/ClusterRoleBinding will reference this SA name
+  serviceAccountName: k8s-scheduler
+  rules:
+    - apiGroups: ["batch"]
+      resources: ["jobs"]
+      verbs: ["create", "delete", "get", "list", "patch", "update", "watch"]
+    - apiGroups: [""]
+      resources: ["pods"]
+      verbs: ["get", "list", "watch"]
+    - apiGroups: [""]
+      resources: ["pods/log"]
+      verbs: ["get"]

@@ -1,0 +1,19 @@
+{{- if .Values.clusterWide }}
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: {{ include "rbac-helm-chart.name" . }}
+  labels:
+    {{- include "rbac-helm-chart.labels" . | nindent 4 }}
+    {{- with .Values.role.labels }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: {{ include "rbac-helm-chart.name" . }}
+subjects:
+  - kind: ServiceAccount
+    name: {{ include "rbac-helm-chart.serviceAccountName" . }}
+    namespace: {{ include "rbac-helm-chart.namespace" . }}
+{{- end }}
